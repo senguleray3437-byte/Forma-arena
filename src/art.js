@@ -14,6 +14,7 @@ const Art = (() => {
     style: '<path d="M14 74L10 22l24 24 16-34 16 34 24-24-4 52Z" fill="#ffc933" stroke="#8a5600" stroke-width="6"/><rect x="14" y="74" width="72" height="14" rx="4" fill="#ff5c9d"/>',
     pass: '<path d="M10 24h80v18a9 9 0 0 0 0 18v18H10V60a9 9 0 0 0 0-18Z" fill="#b96bff" stroke="#43127a" stroke-width="6"/><path d="M50 32l6 13 14 2-10 10 2 14-12-7-12 7 2-14-10-10 14-2Z" fill="#fff"/>',
     smile: '<circle cx="50" cy="50" r="44" fill="#ffd93b" stroke="#7a4d00" stroke-width="7"/><circle cx="35" cy="40" r="7"/><circle cx="65" cy="40" r="7"/><path d="M28 60q22 26 44 0Z" fill="#7a1f1f"/>' };
+  ICON.club = '<path d="M50 6L12 20v28q4 32 38 46 34-14 38-46V20Z" fill="#ff8a3d" stroke="#7a2f00" stroke-width="7"/><circle cx="50" cy="38" r="11" fill="#fff"/><path d="M30 70q2-20 20-20t20 20Z" fill="#fff"/>';
   const icon = (n, cls) => wrap(ICON[n], cls);
 
   const eye = (x, y = 42) => `<ellipse cx="${x}" cy="${y}" rx="6" ry="9" fill="#1a1320"/><circle cx="${x + 2}" cy="${y - 3}" r="2.5" fill="#fff"/>`;

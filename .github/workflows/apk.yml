@@ -10,6 +10,7 @@ jobs:
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: 21 }
       - run: python3 scripts/build.py
+      - run: mkdir -p ~/.android && cp apk/debug.keystore ~/.android/debug.keystore
       - working-directory: apk
         run: |
           npm install

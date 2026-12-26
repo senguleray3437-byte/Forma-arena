@@ -27,7 +27,7 @@ button:disabled{opacity:.55}
 .wallet{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
 .chip{display:flex;align-items:center;gap:4px;background:#0006;border:2px solid #ffffff2a;border-radius:20px;padding:3px 8px 3px 3px;font-size:15px}
 .ic{width:20px;height:20px;flex:none}.ic.xl{width:46px;height:46px}.ic.xxl{width:90px;height:90px;align-self:center}
-#nav{display:grid;grid-template-columns:1fr 1fr 1.35fr 1fr 1fr;background:linear-gradient(#34449e,#151d55);border-top:3px solid #6e86f0;padding-bottom:env(safe-area-inset-bottom,0px)}
+#nav{display:grid;grid-template-columns:1fr 1fr 1.3fr 1fr 1fr 1fr;background:linear-gradient(#34449e,#151d55);border-top:3px solid #6e86f0;padding-bottom:env(safe-area-inset-bottom,0px)}
 .tab{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:2px;padding:7px 2px;font-size:11px;color:var(--muted);border-right:1px solid #0006}
 .tab .ic{width:30px;height:30px}.tab span{width:100%;text-align:center}
 .tab.on{background:linear-gradient(#6f8bff,#3b56d6);color:#fff;font-size:13px}.tab.on .ic{width:44px;height:44px;margin-top:-16px;filter:drop-shadow(0 4px 4px #0008)}
@@ -129,3 +129,10 @@ h1.win{color:#ffd23f}h1.lose{color:#ff7b8f}
 @keyframes float{50%{transform:translateY(-10%)}}
 @keyframes droop{50%{transform:translateY(7%) rotate(-6deg)}}
 @keyframes pop{0%{transform:scale(.2) rotate(-12deg)}70%{transform:scale(1.12)}}
+.atk{position:absolute;top:18px;right:2px;background:#b45309;border-radius:6px;padding:0 3px;font-style:normal;font-size:11px}
+.dot{width:10px;height:10px;border-radius:50%;background:#64748b;flex:none}.dot.on{background:#4ade80}
+.chat{display:flex;flex-direction:column;gap:6px;height:42vh;overflow-y:auto;background:#0005;border-radius:12px;padding:8px}
+.msg{align-self:flex-start;max-width:85%;background:var(--panel);border-radius:10px;padding:5px 9px;text-align:left;overflow-wrap:anywhere;flex-shrink:0;user-select:text;-webkit-user-select:text}
+.msg.me{align-self:flex-end;background:#15803d}.msg small{display:block;color:#ffe38a;font-size:11px}
+.send{display:flex;gap:6px}.send input{flex:1}
+.spinner{width:54px;height:54px;border-radius:50%;border:6px solid #ffffff33;border-top-color:#ffd23f;align-self:center;animation:spin 1s linear infinite}

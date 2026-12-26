@@ -6,12 +6,13 @@ Dikey ekran, 2.5D futbol kart arenası. Ortada tek top, iki kale, 5 kartlık des
 ## 2. Maç kuralları
 | Konu | Değer |
 |---|---|
-| Enerji | 10 ile başlar, 5 sn'de +1, tavan 20 |
+| Enerji | 10 ile başlar, 2 sn'de +1, tavan 20 |
 | Kart maliyeti | 3 + nadirlik (3-6) |
 | El | 4 kart açık + 1 "Sırada"; sürükle-bırak veya dokun-dokun |
-| Can | Her futbolcuda 8-24 (+ her 4 rankta 1); her 2 sn'de 1 azalır, bitince sahadan çıkar |
+| Can | Her futbolcuda 8-24 (+ her 4 rankta 1); her 1 sn'de 1 azalır, bitince sahadan çıkar |
 | Kaleci | Otomatik, cansız (kalıcı), rengi ayrı |
 | Emoji | Maça 8 yuva; 2 sn bekleme |
+| Saldırı | Bazı futbolcular (bazıları yalnız evrimliyken) yakındaki rakibe 2 sn'de bir vurur, canını azaltır. Kaleciye vurulmaz |
 | Gol sonrası | 2 sn duraklama |
 
 **Güç döngüsü (yorum):** Güçler evrimli futbolculara aittir. Kartın ilk inişinde güç yoktur. Kart döngüden geri gelip tekrar oynanınca buton çıkar, 5 sn sonra aktifleşir ve o inişte bir kez kullanılır. `balance.json > abilityRequiresReturn=false` ilk inişte de açar.
@@ -36,7 +37,7 @@ Tekrar gelen kart coine döner (40/100/300/1000).
 
 ## 6. Evrim Coini
 - Maç sonu doğrudan düşme %0,5 (5★ kasa düşme ihtimali %2'den düşük). 400. maçta garanti.
-- 5★ kasa içinden %4, 40. kasada garanti. Ortalama {E5} kasada bir (~{EADS} reklam).
+- 5★ kasa içinden %4, 40. kasada garanti. Ortalama {E5} kasada bir.
 - Yalnız maç oynayarak (hepsi galibiyet varsayımı, doğrudan + bedava 5★) ortalama ~{EM} maçta bir.
 - Rank 20 + 1 Evrim Coini = kalıcı evrim.
 
@@ -61,6 +62,11 @@ Galibiyet +30, beraberlik +5, mağlubiyet -20. Ulaşılan 1000'lik kapının alt
 - Günlük ödül (7 günlük döngü): 150 altın, 10 elmas, 300 altın, 2★ kasa, 25 elmas, 600 altın, 3★ kasa.
 - Emoji (altın): Ender 300, Nadir 800, Destansı 2000, Gizemli 5000, Efsanevi 12000. Enderlik başına 4 emoji.
 - Başlık 400-10000 altın, top görünümü 800-12000 altın. Yalnız görünüm, güce etkisi yok.
-- 1 reklam = 10 elmas, günlük sınır yok. 5★ kasa = 50 reklam. Sınırsız reklam ilerlemeyi izleme süresine bağlar; dengeyi izle.
+- Reklam yoktur. Elmas: galibiyet +3, beraberlik +1, günlük ödül, Kupa Yolu, Pass.
 - Rastgele kasaların oranları oyunda gösterilir.
-- Çocuk oyuncu hedeflenecekse rıza akışı ve reklam ayarları (KVKK, GDPR, COPPA) yayından önce ele alınmalı.
+- Çocuk oyuncu hedeflenecekse rıza akışı ve sohbet denetimi (KVKK, GDPR, COPPA) yayından önce ele alınmalı.
+
+## 10. Online
+- Online maç: bekleyen başka bir oyuncu olana kadar beklenir, sonra eşleşilir.
+- Arkadaş: takım veya menajer adıyla arama, istek, kabul; arkadaşla 1v1 (ödül ve kupa vermez).
+- Klüp: kur, ada göre bul, katıl, ayrıl; 30 üye; klüp sohbeti (140 karakter, küfür filtresi, engelle ve bildir).

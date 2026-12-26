@@ -16,12 +16,12 @@ with sync_playwright() as pw:
     assert ev("[S.gems,S.evoCoins,S.gold,S.cups,S.emojis.length]") == [100, 1, 500, 0, 4]; snap("welcome"); act("welcomed")
     assert pg.locator('[data-act="test"]').count() == 0; snap("home")
     for lang in ("tr", "en"):
-        for s in ("home", "shop", "first5", "acc", "pass", "road"):
+        for s in ("home", "shop", "first5", "club", "acc", "pass", "road"):
             ev(f"S.lang='{lang}'; screen='{s}'; render()"); assert not wide(), (lang, s)
     ev("S.lang='tr'; screen='shop'; render()"); snap("shop")
     act("daily"); assert ev("S.gold") == 650 and ev("canDaily()") is False
-    g = ev("S.gems"); act("ad"); pg.wait_for_timeout(2700); assert ev("S.gems") == g + 10
-    act("goldpack", "0"); assert ev("[S.gems,S.gold]") == [g - 40, 1150]
+    assert pg.locator('[data-act="ad"]').count() == 0
+    act("goldpack", "0"); assert ev("[S.gems,S.gold]") == [50, 1150]
     act("go", "first5"); snap("first5"); act("player"); pg.wait_for_timeout(1100); snap("player"); assert not wide(); act("close")
     act("go", "acc"); snap("acc"); act("emoji", "angry"); act("buyemoji"); assert ev("S.slots.length") == 5; act("close")
     ev("S.gold=99999; render()"); act("acctab", "hats"); act("hat", "crown"); snap("hats"); act("acctab", "balls"); act("ball", "galaxy")
@@ -34,9 +34,10 @@ with sync_playwright() as pw:
     box = pg.locator("[data-card]").first.bounding_box(); f = pg.locator("#pitch").bounding_box()
     pg.mouse.move(box["x"] + 20, box["y"] + 20); pg.mouse.down(); pg.mouse.move(f["x"] + f["width"] * .4, f["y"] + f["height"] * .72, steps=5); pg.mouse.up()
     assert ev("M.units.length") >= 3, "surukle-birak calismadi"
-    hp = ev("M.units.find(u=>u.s===0&&!u.keeper).hp"); ev("for(let i=0;i<121;i++) step(1/30)")
-    assert ev("M.units.find(u=>u.s===0&&!u.keeper).hp") == hp - 2, "can 2 sn'de 1 azalmali"
+    hp = ev("M.units.find(u=>u.s===0&&!u.keeper).hp"); ev("M.teams[1].ai=false; for(let i=0;i<61;i++) step(1/30)")
+    assert ev("M.units.find(u=>u.s===0&&!u.keeper).hp") == hp - 2, "can saniyede 1 azalmali"
     ev("M.teams[0].energy=20; [0,1,2].forEach(i=>play(0,M.teams[0].hand[0],90+i*90,380+i*40)); hud(true)")
+    assert ev("""() => { const me=M.units.find(u=>u.s===0&&!u.keeper); me.atk=true; me.atkCd=0; const foe=unit(PLAYERS[5],1,me.x+10,me.y,{r:1}); M.units.push(foe); const h=foe.hp; attack(me,.1); return h-foe.hp===me.p.dmg && me.p.dmg>=0 }""")
     act("emotray"); act("emote"); snap("match")
     r = ev("""() => { const T=M.teams[0], id=S.deck[0]; const go=i=>{T.energy=20; play(0,i,180,420); return M.units.find(u=>u.s===0&&!u.keeper&&u.p.id===i)};
       let n=0; while(n++<20){ while(!T.hand.includes(id)) go(T.hand[0]); const u=go(id); if(u.ability){ const cd=u.ability.cd; u.ability.cd=0; useAbility(u); return cd; } } }""")

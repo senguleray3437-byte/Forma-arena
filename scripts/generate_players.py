@@ -78,6 +78,10 @@ def generate():
             "baseStats": stats, "evoAbilityId": aid, "rarity": rar,
             "cost": 3 + rar, "hp": max(8, min(24, round(5 + stats["sta"]/8 + rar*1.5) + r.randint(-1, 2))),
             "pool": sources[pid]})
+        a, _ = rng_for(MASTER_SEED, "atk", pid)
+        # atk: 0 yok, 1 her zaman saldirir, 2 yalniz evrimliyken
+        atk = 0 if role == "GK" else 1 if a.random() < {"DEF": .4, "MID": .18, "FWD": .15}[role] else 2 if a.random() < .22 else 0
+        players[-1].update(atk=atk, dmg=(2 + (rar >= 2) + (arch[0] in ("bulldozer", "rock"))) if atk else 0)
     return {"version": 1, "masterSeed": MASTER_SEED,
             "archetypes": {a[0]: {"tr": a[1], "en": a[2]} for lst in ARCH.values() for a in lst},
             "abilities": evo, "players": players}

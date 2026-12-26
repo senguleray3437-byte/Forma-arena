@@ -3,16 +3,23 @@
   "seconds": 180,
   "energyMax": 20,
   "energyStart": 10,
-  "secondsPerEnergy": 5,
+  "secondsPerEnergy": 2,
   "handSize": 4,
   "deckSize": 5,
   "abilityCooldown": 5,
   "abilityRequiresReturn": true,
-  "secondsPerHp": 2,
+  "secondsPerHp": 1,
   "matchGold": {
    "win": 60,
    "draw": 30,
    "lose": 15
+  },
+  "attackEvery": 2,
+  "attackRange": 34,
+  "matchGems": {
+   "win": 3,
+   "draw": 1,
+   "lose": 0
   }
  },
  "rank": {
@@ -20,9 +27,6 @@
   "statPerRank": 0.025,
   "costBase": 50,
   "costGrowth": 1.27
- },
- "ads": {
-  "gemsPerAd": 10
  },
  "cups": {
   "win": 30,

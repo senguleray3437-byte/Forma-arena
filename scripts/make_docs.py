@@ -13,7 +13,7 @@ exp = lambda p, n: (1-(1-p)**n)/p
 e5 = exp(B["chests"]["5"]["evo"], B["evo"]["chestPity"])
 em = exp(B["evo"]["matchDrop"] + B["matchChest"]["5"]*B["chests"]["5"]["evo"], B["evo"]["matchPity"])
 t = (R/"docs/GDD.md.tmpl").read_text()
-for a, b in [("{RANKS}", "\n".join(rows)), ("{CHESTS}", ch), ("{E5}", f"{e5:.0f}"), ("{EADS}", f"{e5*50:.0f}"), ("{EM}", f"{em:.0f}")]:
+for a, b in [("{RANKS}", "\n".join(rows)), ("{CHESTS}", ch), ("{E5}", f"{e5:.0f}"), ("{EM}", f"{em:.0f}")]:
     t = t.replace(a, b)
 (R/"docs/GDD.md").write_text(t)
 print("OK docs/GDD.md")

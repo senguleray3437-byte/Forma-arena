@@ -9,9 +9,8 @@ Veri yapısı 900 kayıtla kalır; oyunda yalnız bir alt küme açılır. Süzg
 | Kasa | 1★, 3★, 5★ | 5 kademe |
 | Pass | ilk 100 kademe (2 özel futbolcu) | 1000 |
 | Kupa | 0-1999 (1 havuz açılışı) | 16000 |
-| Rakip | Yapay zekâ | PvP |
+| Rakip | Yapay zekâ ve online | Sunucu doğrulamalı maç |
 | Emoji / aksesuar | tamamı | yeni sezonlar |
-| Reklam | AdMob test kimliği | Gerçek kimlik |
 
 60 kişi seçilirken 6 güç ailesinin her biri en az 5 futbolcuda bulunmalı. Prototipin kendisi test kolaylığı için 900'ün tamamını açık tutar.
 

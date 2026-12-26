@@ -20,7 +20,7 @@ function fresh() {
     kit: { primary: "#e8243c", secondary: "#ffffff", gk: "#f5c400", accent: "#19d3ff", hat: "none" },
     gems: BAL.start.gems, gold: BAL.start.gold, evoCoins: BAL.start.evoCoins,
     cups: 0, maxCups: 0, road: 0, xp: 0, claimed: 0, pity: 0, matchPity: 0, owned, deck,
-    emojis: [...BAL.start.emojis], slots: [...BAL.start.emojis], hats: ["none"], balls: ["classic"], ball: "classic",
+    clubTab: "club", clubId: "", blocked: [], emojis: [...BAL.start.emojis], slots: [...BAL.start.emojis], hats: ["none"], balls: ["classic"], ball: "classic",
     dailyDate: "", dailyCount: 0 };
 }
 let S = fresh();
@@ -51,7 +51,7 @@ function modal(html) { clearTimeout(modalTimer); const m = $("#modal"); m.innerH
 const closeModal = () => { clearTimeout(modalTimer); $("#modal").hidden = true; };
 const WALLET = [["cups", "cup", () => S.cups, "i_cups"], ["gold", "gold", () => S.gold, "i_gold"], ["gems", "gem", () => S.gems, "i_gems"], ["evoCoin", "evo", () => S.evoCoins, "i_evo"]];
 const wallet = () => `<div class="wallet">${WALLET.map(([k, ic, v]) => `<button class="chip" data-act="info" data-v="${k}" aria-label="${t(k)}">${Art.icon(ic)}<span ${F}>${v()}</span></button>`).join("")}</div>`;
-const NAV = [["shop", "shop"], ["first5", "team"], ["home", "battle"], ["acc", "style"], ["pass", "pass"]];
+const NAV = [["shop", "shop"], ["first5", "team"], ["home", "battle"], ["club", "club"], ["acc", "style"], ["pass", "pass"]];
 const nav = () => NAV.map(([s, ic]) => `<button class="tab ${screen === s ? "on" : ""}" data-act="go" data-v="${s}">${Art.icon(ic)}<span ${F}>${t(s === "home" ? "battle" : s)}</span></button>`).join("");
 
 /* ---------- ekonomi ---------- */
@@ -90,22 +90,6 @@ function give(r) {
 }
 const today = () => { const d = new Date(); return [d.getFullYear(), d.getMonth() + 1, d.getDate()].map(n => String(n).padStart(2, "0")).join("-"); };
 const canDaily = () => today() > S.dailyDate;
-function simulateAd() {
-  return new Promise(done => {
-    let n = 3;
-    const show = () => modal(`<h2>${n}</h2><p>${t("adSim")}</p>${btn("adSkip", "✕", "", "ghost")}`);
-    const tick = () => { if (--n > 0) { show(); modalTimer = setTimeout(tick, 700); } else { closeModal(); done(true); } };
-    ACT.adSkip = () => { closeModal(); done(false); };
-    show(); modalTimer = setTimeout(tick, 700);
-  });
-}
-async function watchAd() {
-  if (window.NativeAds) toast(t("adWait"));
-  const ok = await Ads.rewarded(simulateAd);
-  if (ok) { S.gems += BAL.ads.gemsPerAd; save(); render(); toast("+" + BAL.ads.gemsPerAd + " " + t("gems")); }
-  else if (ok === false && window.NativeAds) toast(t("adFail"));
-}
-
 /* ---------- pass + kupa yolu ---------- */
 const passTier = () => Math.min(BAL.pass.tiers, Math.floor(S.xp / BAL.pass.xpPerTier));
 const passPlayers = PLAYERS.filter(p => p.pool === -1).map(p => p.id);
@@ -149,20 +133,20 @@ const SCREENS = {
       <b ${F}>${t("arena", { n: a + 1 })} · ${arenaName(a)}</b><span class="bar"><i style="width:${(S.cups % 200) / 2}%"></i></span>
       <small ${F}>${t("road")} · ${next} ${ready ? `<em>${ready}</em>` : "›"}</small></button>
     <div class="trio">${S.deck.slice(0, 3).map(id => img(BYID(id), S.owned[id].evo)).join("")}</div>
-    ${btn("play", t("battle"), "", "gold huge")}
+    ${btn("online", t("online"), "", "gold big")}
+    ${btn("play", t("practice"), "", "blue")}
     ${canDaily() ? btn("go", "🎁 " + t("claimDaily"), 'data-v="shop"', "green") : ""}`;
   },
   shop() {
     const day = S.dailyCount % 7;
     return `<h2 class="band">${t("daily")}</h2><div class="days">${BAL.daily.map((r, i) => `<div class="day ${i < day ? "done" : i === day ? "now" : ""}"><small ${F}>${t("day", { n: i + 1 })}</small>${rewardIcon(r)}<b ${F}>${i < day ? "✓" : rewardText(r)}</b></div>`).join("")}</div>
     ${canDaily() ? btn("daily", t("claimDaily"), "", "green") : `<p class="muted">${t("tomorrow")}</p>`}
-    <h2 class="band">${t("adTitle")}</h2>${btn("ad", "▶ " + t("ad"), "", "blue")}
     <h2 class="band">${t("goldShop")}</h2><div class="grid3">${BAL.goldPacks.map((g, i) => `<button class="tile" data-act="goldpack" data-v="${i}">${Art.icon("gold", "ic xl")}<b ${F}>${g.gold}</b><span class="price">${Art.icon("gem")}${g.gems}</span></button>`).join("")}</div>
     <h2 class="band">${t("chestShop")}</h2>${Object.entries(BAL.chests).map(([s, c]) => `<div class="card2 row">${Art.icon("chest", "ic xl")}<div class="grow"><b>${"★".repeat(+s)}</b><small class="muted">${t("odds", { a: Math.round(c.rarity[0] * 100), b: Math.round(c.rarity[1] * 100), c: Math.round(c.rarity[2] * 100), d: Math.round(c.rarity[3] * 100), e: Math.round(c.evo * 100) })}</small>${s == 5 ? `<small class="muted">${t("pity", { n: S.pity, m: BAL.evo.chestPity })}</small>` : ""}</div><button class="btn green small" data-act="chest" data-v="${s}">${Art.icon("gem")}${c.gems}</button></div>`).join("")}`;
   },
   first5() {
     const ids = Object.keys(S.owned).map(Number).filter(i => !S.deck.includes(i)).sort((a, b) => BYID(b).rarity - BYID(a).rarity || a - b);
-    const card = id => { const p = BYID(id), o = S.owned[id]; return `<button class="pcard" style="--rc:${RCOL[p.rarity]}" data-act="player" data-v="${id}">${img(p, o.evo)}<i class="cost">${p.cost}</i><i class="hpt">♥${p.hp}</i><b ${F}>${esc(short(p))}</b><small ${F}>${t("rank", { r: o.r })}${o.evo ? " ★" : ""}</small></button>`; };
+    const card = id => { const p = BYID(id), o = S.owned[id]; return `<button class="pcard" style="--rc:${RCOL[p.rarity]}" data-act="player" data-v="${id}">${img(p, o.evo)}<i class="cost">${p.cost}</i><i class="hpt">♥${p.hp}</i>${p.atk ? `<i class="atk">⚔</i>` : ""}<b ${F}>${esc(short(p))}</b><small ${F}>${t("rank", { r: o.r })}${o.evo ? " ★" : ""}</small></button>`; };
     return `<h2 class="band">${t("first5")}</h2><div class="five">${S.deck.map(card).join("")}</div>
     <p class="muted">${t("owned", { n: Object.keys(S.owned).length })}</p><h2 class="band">${t("collection")}</h2><div class="five">${ids.map(card).join("")}</div>`;
   },
@@ -208,6 +192,7 @@ function render() {
   $("#nav").innerHTML = nav(); $("#nav").hidden = screen === "setup";
   view.innerHTML = SCREENS[screen]();
   view.querySelectorAll("[data-ball]").forEach(cv => Portrait.ball(cv.getContext("2d"), 45, 45, 34, cv.dataset.ball, .5));
+  if (screen === "club") Social.mount();
   fit($("#app"));
   view.scrollTop = same ? y : 0;
   if (!same && screen === "road") view.querySelector(".here")?.scrollIntoView({ block: "center" });
@@ -225,6 +210,7 @@ function playerModal(id) {
     <small>${t(p.role)} · ${DB.archetypes[p.archetype][S.lang]} · ${t("c" + p.rarity)}</small><b>${t("rank", { r: o.r })}${o.evo ? ` · <span class="evo">${t("evolved")}</span>` : ""}</b>
     <b class="hpline">♥ ${p.hp + Math.floor((o.r - 1) / 4)} ${t("hp")} · ⚡${p.cost}</b></div></div>
     <div class="stats">${Object.entries(p.baseStats).map(([k, v]) => `<span ${F}>${t(k)}</span><span class="bar"><i style="width:${Math.min(100, v * m)}%"></i></span><b>${Math.round(v * m)}</b>`).join("")}</div>
+    ${p.atk ? `<div class="card2"><b>⚔ ${t("attack")}</b><small>${t(p.atk === 1 ? "atkAlways" : "atkEvo", { n: p.dmg })}</small></div>` : ""}
     <div class="card2"><small class="muted">${t("power")}</small><b class="evo">${t("e_" + a.effect)}</b><canvas id="demo" width="280" height="140"></canvas><small>${t("d_" + a.effect)}</small></div>
     ${o.r < BAL.rank.max ? btn("rank", t("rankUp", { n: o.r + 1, c: rankCost(o.r) }), `data-v="${id}"`, "green") : ""}
     ${o.evo ? "" : o.r >= BAL.rank.max ? btn("evolve", t("evolve"), `data-v="${id}"`, "purple") : `<small class="muted">${t("needRank")}</small>`}
@@ -243,7 +229,7 @@ const ACT = {
   welcomed: () => { S.welcomed = true; save(); closeModal(); },
   go: v => { screen = v; if (v === "pass") passFrom = Math.floor(Math.min(999, S.claimed) / 20) * 20; render(); },
   info: k => { const w = WALLET.find(x => x[0] === k); modal(`${Art.icon(w[1], "ic xxl")}<h2>${t(k)}: ${w[2]()}</h2><p>${t(w[3])}</p>${btn("close", t("ok"), "", "green")}`); },
-  close: () => closeModal(), ad: () => watchAd(), play: () => startMatch(),
+  close: () => closeModal(), play: () => startMatch(),
   daily: () => { if (!canDaily()) return; const r = BAL.daily[S.dailyCount % 7]; S.dailyDate = today(); S.dailyCount++; save(); give(r); },
   chest: v => { if (spend("gems", BAL.chests[v].gems)) showChest(+v); },
   goldpack: v => { const g = BAL.goldPacks[v]; if (!spend("gems", g.gems)) return; S.gold += g.gold; save(); render(); toast("+" + g.gold + " " + t("gold")); },
