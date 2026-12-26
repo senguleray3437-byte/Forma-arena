@@ -1,0 +1,32 @@
+<title>Forma Arena prototipi</title>
+<meta name="claude:search" content="Ücretsiz mobil futbol kart arenası oyunu (football card battler). İlk 5 kurulur, kartlar sahaya sürüklenerek maç yapılır; dükkan, günlük ödül, animasyonlu emoji, kupa yolu ve 1000 kademelik Pass vardır. TR/EN.">
+<style>/*CSS*/</style>
+<div id="app">
+  <header id="top"></header>
+  <main id="view"></main>
+  <nav id="nav"></nav>
+</div>
+<div id="match" hidden>
+  <div id="field">
+    <canvas id="pitch" width="360" height="560"></canvas>
+    <div id="clock"></div>
+    <div id="score"></div>
+    <div id="emo1" class="bubble"></div>
+    <div id="emo0" class="bubble"></div>
+    <div id="powers"></div>
+    <button id="quit" data-act="quit" aria-label="quit">✕</button>
+    <button id="emobtn" data-act="emotray" aria-label="emoji"></button>
+    <div id="tray" hidden></div>
+  </div>
+  <div id="dock">
+    <div id="next"></div>
+    <div id="hand"></div>
+    <div class="energy"><span id="enum"></span><div><i id="ebar"></i></div></div>
+  </div>
+</div>
+<div id="modal" hidden></div>
+<div id="toast" role="status"></div>
+<script>
+const DB=/*DB*/, I18N=/*I18N*/, BAL=/*BAL*/;
+/*JS*/
+</script>

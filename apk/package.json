@@ -1,0 +1,17 @@
+{
+  "name": "forma-arena",
+  "private": true,
+  "version": "0.2.0",
+  "scripts": {
+    "bundle": "esbuild src/ads-native.js --bundle --format=iife --outfile=www/native.js"
+  },
+  "dependencies": {
+    "@capacitor/core": "9.2.1",
+    "@capacitor/android": "9.2.1",
+    "@capacitor-community/admob": "9.1.2"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "9.2.1",
+    "esbuild": "0.25.12"
+  }
+}

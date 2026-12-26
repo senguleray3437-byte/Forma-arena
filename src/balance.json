@@ -1,0 +1,208 @@
+{
+ "match": {
+  "seconds": 180,
+  "energyMax": 20,
+  "energyStart": 10,
+  "secondsPerEnergy": 5,
+  "handSize": 4,
+  "deckSize": 5,
+  "abilityCooldown": 5,
+  "abilityRequiresReturn": true,
+  "secondsPerHp": 2,
+  "matchGold": {
+   "win": 60,
+   "draw": 30,
+   "lose": 15
+  }
+ },
+ "rank": {
+  "max": 20,
+  "statPerRank": 0.025,
+  "costBase": 50,
+  "costGrowth": 1.27
+ },
+ "ads": {
+  "gemsPerAd": 10
+ },
+ "cups": {
+  "win": 30,
+  "draw": 5,
+  "loss": -20,
+  "poolStep": 1000
+ },
+ "pass": {
+  "tiers": 1000,
+  "xpPerTier": 100,
+  "xpWin": 140,
+  "xpDraw": 100,
+  "xpLoss": 70,
+  "playerEvery": 50
+ },
+ "evo": {
+  "matchDrop": 0.005,
+  "chestPity": 40,
+  "matchPity": 400
+ },
+ "matchChest": {
+  "1": 0.55,
+  "2": 0.25,
+  "3": 0.12,
+  "4": 0.06,
+  "5": 0.02
+ },
+ "chests": {
+  "1": {
+   "gems": 30,
+   "coins": [
+    60,
+    120
+   ],
+   "rarity": [
+    0.9,
+    0.09,
+    0.01,
+    0.0
+   ],
+   "evo": 0
+  },
+  "2": {
+   "gems": 80,
+   "coins": [
+    150,
+    300
+   ],
+   "rarity": [
+    0.7,
+    0.25,
+    0.05,
+    0.0
+   ],
+   "evo": 0
+  },
+  "3": {
+   "gems": 150,
+   "coins": [
+    350,
+    600
+   ],
+   "rarity": [
+    0.45,
+    0.4,
+    0.13,
+    0.02
+   ],
+   "evo": 0
+  },
+  "4": {
+   "gems": 300,
+   "coins": [
+    800,
+    1200
+   ],
+   "rarity": [
+    0.2,
+    0.45,
+    0.28,
+    0.07
+   ],
+   "evo": 0.01
+  },
+  "5": {
+   "gems": 500,
+   "coins": [
+    1500,
+    2500
+   ],
+   "rarity": [
+    0.0,
+    0.4,
+    0.42,
+    0.18
+   ],
+   "evo": 0.04
+  }
+ },
+ "dupeCoins": [
+  40,
+  100,
+  300,
+  1000
+ ],
+ "start": {
+  "gems": 100,
+  "evoCoins": 1,
+  "gold": 500,
+  "emojis": [
+   "happy",
+   "laugh",
+   "wink",
+   "sad"
+  ]
+ },
+ "goldPacks": [
+  {
+   "gems": 50,
+   "gold": 500
+  },
+  {
+   "gems": 120,
+   "gold": 1400
+  },
+  {
+   "gems": 300,
+   "gold": 4000
+  }
+ ],
+ "emojiPrice": [
+  300,
+  800,
+  2000,
+  5000,
+  12000
+ ],
+ "daily": [
+  {
+   "gold": 150
+  },
+  {
+   "gems": 10
+  },
+  {
+   "gold": 300
+  },
+  {
+   "chest": 2
+  },
+  {
+   "gems": 25
+  },
+  {
+   "gold": 600
+  },
+  {
+   "chest": 3
+  }
+ ],
+ "road": {
+  "step": 200,
+  "max": 16000
+ },
+ "hats": {
+  "none": 0,
+  "band": 400,
+  "cap": 900,
+  "phones": 2000,
+  "party": 2500,
+  "horns": 4000,
+  "halo": 6000,
+  "crown": 10000
+ },
+ "balls": {
+  "classic": 0,
+  "melon": 800,
+  "ice": 1500,
+  "fire": 3000,
+  "galaxy": 6000,
+  "gold": 12000
+ }
+}
