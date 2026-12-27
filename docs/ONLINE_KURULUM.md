@@ -1,15 +1,10 @@
-# Online kurulumu (bir kez, ücretsiz, kart istemez)
+# Online sunucu (Supabase, ücretsiz)
 
-Kurulmadan oyun çalışır; yalnız online ekranları "sunucu kurulmadı" der.
+1. supabase.com > GitHub ile giriş > New project (Free).
+2. Authentication > Sign In / Providers > **Allow anonymous sign-ins** aç > Save.
+3. SQL Editor > `apk/supabase/kurulum.sql` dosyasının tamamını yapıştır > **Run**.
+4. Project URL ve publishable key `src/server.json` içinde durur. secret / service_role anahtarı asla repoya yazılmaz.
 
-1. https://console.firebase.google.com adresinde Google hesabınla "Proje ekle". Analytics'i kapatabilirsin. Ücretsiz Spark planında kal.
-2. Proje sayfasında Web uygulaması ekle (`</>` simgesi). Ekrana gelen `firebaseConfig` bloğunu kopyala.
-3. Build > Authentication > Başla > Sign-in method > **Anonymous** > etkinleştir.
-4. Build > Realtime Database > Veritabanı oluştur > Europe (Belçika) > kilitli modda başlat.
-5. Realtime Database > Rules: içeriği sil, `apk/database.rules.json` dosyasının tamamını yapıştır, **Publish**.
-6. `firebaseConfig` içindeki `apiKey`, `authDomain`, `databaseURL`, `projectId`, `appId` değerlerini `src/firebase.json` içine yaz ve GitHub'a gönder. `databaseURL` blokta yoksa Realtime Database sayfasının üstünden kopyala.
-7. Actions'tan yeni APK'yı indir.
+Sınırlar (Free): 1 hafta kullanılmazsa proje duraklar (panelden başlatılır); 200 canlı bağlantı, saniyede 100 ve ayda 2 milyon Realtime mesajı. Bir maç saniyede yaklaşık 20 mesaj harcar.
 
-Web ayarı gizli şifre değildir; erişimi kurallar sınırlar.
-
-Bildirilen mesajlar Realtime Database > Data > `reports` altında görünür.
+Bildirilen mesajlar: SQL Editor'de `select val from kv where path like 'reports/%';`

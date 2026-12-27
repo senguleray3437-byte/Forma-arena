@@ -11,7 +11,7 @@ font = "".join(f"@font-face{{font-family:Arena;src:url(data:font/woff2;base64,{b
 page = read("src/template.html")
 js = "".join(read(f"src/{n}.js") + "\n" for n in ("portrait", "art", "demo", "game", "match", "online", "social", "boot"))
 for tag, val in [("/*CSS*/", font + read("src/styles.css")), ("/*DB*/", mini("data/players.json")),
-                 ("/*I18N*/", mini("src/i18n.json")), ("/*BAL*/", mini("src/balance.json")), ("/*FB*/", mini("src/firebase.json")), ("/*JS*/", js)]:
+                 ("/*I18N*/", mini("src/i18n.json")), ("/*BAL*/", mini("src/balance.json")), ("/*SRV*/", mini("src/server.json")), ("/*JS*/", js)]:
     page = page.replace(tag, val, 1)
 def doc(extra=""):
     return ('<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"></head><body>\n'

@@ -6,9 +6,9 @@ const Social = (() => {
   let ready = null, friends = {}, requests = {}, chatOff = null, lastSent = 0, results = [], clubHits = [], inviteOpen = false;
 
   function connect() {
-    if (!FB.databaseURL) { toast(t("notSetup")); return Promise.resolve(false); }
+    if (!SRV.url) { toast(t("notSetup")); return Promise.resolve(false); }
     if (!net()) { toast(t("apkOnly")); return Promise.resolve(false); }
-    ready ||= net().start(FB).then(async () => {
+    ready ||= net().start(SRV).then(async () => {
       await profile(true);
       const me = net().uid;
       net().on(`friends/${me}`, v => { friends = v || {}; refresh(); });
@@ -34,12 +34,12 @@ const Social = (() => {
   }
 
   SCREENS.club = () => `<div class="grid2">${["club", "friends"].map(k => btn("soctab", t(k) + (k === "friends" && Object.keys(requests).length ? ` (${Object.keys(requests).length})` : ""), `data-v="${k}"`, S.clubTab === k ? "gold small" : "ghost small")).join("")}</div>
-    <div id="soc" class="track"><p class="muted">${t(!FB.databaseURL ? "notSetup" : !window.Net ? "apkOnly" : "connecting")}</p></div>`;
+    <div id="soc" class="track"><p class="muted">${t(!SRV.url ? "notSetup" : !window.Net ? "apkOnly" : "connecting")}</p></div>`;
   const userRow = (id, u, actions) => `<div class="card2 row"><span class="dot ${u?.on ? "on" : ""}"></span><div class="grow"><b ${F}>${esc(u?.team || "?")}</b><small class="muted" ${F}>${esc(u?.manager || "")} · ${u?.cups | 0} ${t("cups")} · ${t(u?.on ? "isOnline" : "offline")}</small></div>${actions}</div>`;
   const small = (act, label, v, cls) => `<button class="btn small ${cls}" data-act="${act}" data-v="${esc(v)}">${label}</button>`;
 
   async function mount() {
-    if (!FB.databaseURL || !window.Net || !(await connect()) || screen !== "club") return;
+    if (!SRV.url || !window.Net || !(await connect()) || screen !== "club") return;
     chatOff?.(); chatOff = null;
     if (S.clubTab === "friends") return friendsView();
     return clubView();
@@ -128,5 +128,5 @@ const Social = (() => {
       await net().push("reports", { by: net().uid, uid, club: S.clubId, text: String(m?.text || "").slice(0, 140), ts: Date.now() }); closeModal(); toast(t("reported")); }),
     cl_block: uid => { if (!S.blocked.includes(uid)) S.blocked.push(uid); save(); closeModal(); render(); toast(t("blocked")); }
   });
-  return { connect, mount, profile: () => { if (ready) profile().catch(() => {}); }, start: () => { if (FB.databaseURL && window.Net && S.team) connect(); } };
+  return { connect, mount, profile: () => { if (ready) profile().catch(() => {}); }, start: () => { if (SRV.url && window.Net && S.team) connect(); } };
 })();

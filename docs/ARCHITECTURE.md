@@ -9,8 +9,8 @@ src/game.js      -> kayıt, ekonomi, menüler
 src/match.js     -> maç simülasyonu ve çizimi
 src/online.js    -> eşleşme ve canlı maç
 src/social.js    -> arkadaş, klüp, sohbet
-src/firebase.json-> Firebase web ayarı
-apk/             -> Capacitor + Firebase bağlayıcısı, veritabanı kuralları
+src/server.json  -> Supabase adresi ve açık anahtar
+apk/             -> Capacitor + Supabase bağlayıcısı, sunucu SQL'i
 scripts/         -> üreteç, derleme, test
 godot/           -> isteğe bağlı referans (APK yolunda kullanılmaz)
 ```
@@ -24,7 +24,7 @@ godot/           -> isteğe bağlı referans (APK yolunda kullanılmaz)
 ## Güvenlik ve sınırlar
 - Kayıt, bakiye ve kasalar istemcide tutulur; sunucu doğrulaması yoktur.
 - Online maçta oyunu odayı kuran telefon hesaplar, diğeri komut gönderir. Kuran taraf hile yapabilir. Sıralama ciddiye alınacaksa maç sunucuda çalışmalı.
-- Erişim `apk/database.rules.json` ile sınırlanır. Kurulum: `docs/ONLINE_KURULUM.md`.
+- Erişim `apk/supabase/kurulum.sql` işlevlerindeki kurallarla sınırlanır. Canlı maç Realtime broadcast kullanır; oda numarasını bilen biri yayını dinleyebilir. Kurulum: `docs/ONLINE_KURULUM.md`.
 
 ## Komutlar
 ```
@@ -32,6 +32,5 @@ python3 scripts/generate_players.py
 python3 scripts/build.py
 python3 scripts/make_docs.py
 python3 scripts/smoke_test.py      # Playwright gerekir
-python3 scripts/test_online.py     # sahte sunucuyla online akışlar
-node scripts/test_rules.js         # targaryen gerekir
+python3 scripts/test_online.py     # yerel Postgres gerekir: kurallar + online akışlar
 ```
